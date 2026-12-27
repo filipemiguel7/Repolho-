@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repolho Assistente</title>
+<meta name="claude:search" content="Página humorística em português para pedir licença para sair. Preenche-se o pedido, entrega-se o telemóvel à Patroa ou envia-se por WhatsApp. Visual verde com um repolho pugilista.">
+<style>
+:root{--bg:#eef6e6;--card:#fff;--ink:#17301b;--ac:#2f7d32;--no:#c62828}
+@media(prefers-color-scheme:dark){:root{--bg:#111a12;--card:#1c2a1e;--ink:#e8f3e4;--ac:#5cb860;--no:#ef5350}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:16px}h1{text-align:center;margin:8px 0}h2{margin-top:0}
+nav{display:flex;gap:6px;margin-bottom:12px}
+button,.btn,input,select,textarea{font:inherit;border-radius:10px;padding:11px;border:2px solid var(--ac);background:var(--card);color:var(--ink)}
+button,.btn{cursor:pointer;font-weight:700}nav button{flex:1;padding:9px 2px;font-size:15px}
+nav button[aria-pressed=true],.main{background:var(--ac);color:#fff}
+section{background:var(--card);border-radius:16px;padding:18px}
+label{display:block;margin:10px 0 4px;font-weight:600}input,select,textarea,.full{width:100%}
+.full{margin-top:14px;display:block;text-align:center;text-decoration:none}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>🥬🥊<br>Repolho Assistente</h1>
+<section id="sair">
+<div id="form">
+<h2>Pedido de licença de saída</h2>
+<label for="onde">Destino</label><input id="onde" placeholder="ex: dar um giro com os malucos">
+<label for="hora">Hora de regresso prometida</label><input id="hora" type="time" value="23:00">
+<label for="beber">Bebidas</label><select id="beber"><option>Só água, juro</option><option>Só uma</option><option>As que a noite pedir</option></select>
+<button class="main full" id="entregar">Entregar o telemóvel à Chefe</button>
+<a class="btn full" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+</div>
+<div id="decisao" hidden>
+<h2>Patroa, há um pedido</h2>
+<p id="resumo"></p>
+<button class="full" id="recusar" style="background:var(--no);border-color:var(--no);color:#fff;font-size:28px;padding:28px">RECUSAR</button>
+<div style="height:110px;position:relative"><button id="aprovar" style="position:absolute;left:40%;top:40px;font-size:12px;padding:5px 8px;transition:.15s">aprovar</button></div>
+</div>
+<div id="fim" hidden style="text-align:center"><h2 id="veredito"></h2><p id="nota"></p><button class="full" id="novo">Novo pedido</button></div>
+</section>
+
+</main>
+<script>
+const $=i=>document.getElementById(i),pick=a=>a[Math.random()*a.length|0];
+const pedido=()=>`Destino: ${$('onde').value||'segredo (suspeito)'}. Regresso: ${$('hora').value||'um dia'}. Bebidas: ${$('beber').value}.`;
+const bebida={'Só água, juro':'Vou só beber água, juro.','Só uma':'Bebo só uma, prometo.','As que a noite pedir':'Nas bebidas não te vou mentir, logo se vê.'};
+function link(){const t=`Amor, posso ir ${$('onde').value.trim()||'dar um giro'}? Às ${$('hora').value||'23:00'} estou em casa. ${bebida[$('beber').value]} Deixas? Gosto muito de ti`;const n=(location.hash.match(/\d{9,15}/)||[''])[0];$('wa').href='https://wa.me/'+n+'?text='+encodeURIComponent(t)}
+$('form').addEventListener('input',link);
+$('wa').onclick=link;addEventListener('hashchange',link);link();
+let fugas=0;
+const ver=id=>['form','decisao','fim'].forEach(i=>$(i).hidden=i!==id);
+$('entregar').onclick=()=>{fugas=0;$('resumo').textContent=pedido();$('aprovar').style.left='40%';ver('decisao')};
+const foge=()=>{fugas++;$('aprovar').style.left=pick([0,15,60,80])+'%';$('aprovar').style.top=pick([0,30,70])+'px'};
+const fim=(v,n)=>{$('veredito').textContent=v;$('nota').textContent=n;ver('fim')};
+$('aprovar').onclick=()=>fugas<4?foge():fim('✅ APROVADO','Recolher obrigatório às '+($('hora').value||'??')+'. A trela estica, mas não parte.');
+$('recusar').onclick=()=>fim('❌ RECUSADO',pick(['Há loiça para lavar. 🍽️','Já saíste este mês. 📅','Não preciso de me justificar. 💅','Nunca tamos juntos. 🥺']));
+$('novo').onclick=()=>ver('form');
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
